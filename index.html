@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Index</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  header {
+    position: relative;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 16px;
+    padding-top: env(safe-area-inset-top);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    z-index: 1;
+  }
+  
+  main {
+    overflow: auto;
+    padding: 16px;
+    scrollbar-gutter: stable;
+  }
+</style>
+<script type="importmap">
+    {
+      "imports": {
+      "preact": "https://esm.sh/preact@10.27.1",
+      "preact/": "https://esm.sh/preact@10.27.1/",
+      "react": "https://esm.sh/preact@10.27.1/compat",
+      "react/": "https://esm.sh/preact@10.27.1/compat/",
+      "react-dom": "https://esm.sh/preact@10.27.1/compat",
+      "fluentui": "https://esm.sh/@fluentui/react-components@9.69.0?external=react,react-dom",
+      "fluentui-icons": "https://esm.sh/@fluentui/react-components@2.0.309?external=react,react-dom"
+      }
+    }
+</script>
+</head>
+<body>
+    <header id="fnest-header"></header>
+    <main id="fnest-main"></main>
+
+      <script type="module">
+
+import { h, render } from "preact";
+import { FluentProvider, Button, webLightTheme } from "fluentui";
+import { test_component } from "./testcomponent.mjs";
+let app = h(FluentProvider, {theme: webLightTheme}, [h(test_component, null, null)]);
+let appEl = document.getElementById("fnest-main");
+render(app, appEl);
+
+      </script>
+</body>
